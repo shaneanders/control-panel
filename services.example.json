@@ -1,0 +1,7 @@
+[
+  { "name": "Plex", "port": 32400, "path": "/web", "icon": "plex" },
+  { "name": "Sonarr", "port": 8989, "icon": "sonarr" },
+  { "name": "SABnzbd", "port": 8080, "icon": "sabnzbd" },
+  { "name": "qBittorrent", "port": 8081, "icon": "qbittorrent" },
+  { "name": "Fronius", "port": 8282, "icon": "fronius" }
+]

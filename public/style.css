@@ -1,0 +1,170 @@
+/* Tokyo Night when the system is dark (as fronius-web), Tokyo Night Day when
+   it is light. The page's theme-color in index.html repeats --page. */
+:root {
+  --background: #1a1b26;
+  --page: #16161e;
+  --foreground: #c0caf5;
+  --muted: #9aa0be;
+  --border: #7aa2f7;
+  --separator: #3b3f5c;
+  --up: #9ece6a;
+  --down: #f7768e;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #e1e2e7;
+    --page: #d0d5e3;
+    --foreground: #3760bf;
+    --muted: #6172b0;
+    --border: #2e7de9;
+    --separator: #a8aecb;
+    --up: #587539;
+    --down: #c4234f;
+  }
+}
+
+@font-face {
+  font-family: "JetBrainsMono Nerd Font";
+  src: url("/fonts/JetBrainsMonoNerdFont-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrainsMono Nerd Font";
+  src: url("/fonts/JetBrainsMonoNerdFont-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: "JetBrainsMono Nerd Font", ui-monospace, monospace;
+  font-size: clamp(15px, 1vw + 12px, 18px);
+  background: var(--page);
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding:
+    max(1.25rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+}
+
+main {
+  width: min(60rem, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--separator);
+}
+
+h1 { margin: 0; font-size: 1.6rem; font-weight: 700; }
+
+.checked { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.checked.stale { color: var(--down); }
+
+.errors {
+  margin: 0;
+  padding: 0.9rem 1rem 0.9rem 2.2rem;
+  border: 2px solid var(--down);
+  background: var(--background);
+  color: var(--down);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.errors[hidden], .empty[hidden] { display: none; }
+
+.empty { margin: 0; color: var(--muted); }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: grid;
+  grid-template-rows: 3.5rem auto auto 1rem;
+  justify-items: center;
+  align-content: start;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.25rem 0.75rem 1rem;
+  background: var(--background);
+  border: 2px solid var(--separator);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms;
+}
+.tile:hover, .tile:focus-visible { border-color: var(--border); outline: none; }
+
+.logo {
+  width: 100%;
+  max-width: 7rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+.letter {
+  width: 3.5rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 0.6rem;
+  color: var(--border);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.name { font-weight: 700; text-align: center; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.status::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--separator);
+}
+.detail {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tile[data-status="up"] .status::before { background: var(--up); }
+.tile[data-status="down"] .status::before { background: var(--down); }
+.tile[data-status="down"] .status { color: var(--down); }
+.tile[data-status="down"] .logo { opacity: 0.45; filter: grayscale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}

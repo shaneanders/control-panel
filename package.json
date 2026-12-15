@@ -1,0 +1,12 @@
+{
+  "name": "control-panel",
+  "version": "0.1.0",
+  "description": "Home-network homepage linking to each self-hosted service, with its up/down status",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/main.js",
+    "test": "node --test"
+  }
+}
